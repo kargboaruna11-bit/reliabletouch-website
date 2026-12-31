@@ -179,7 +179,7 @@
     <div>
       <span class="loc">📍 Carpet cleaning in Edmonton &amp; St. Albert</span>
       <h1>Fresh, clean carpets. Done right the first time.</h1>
-      <p class="lead">We come to your home and deep clean your carpets. Bedrooms start at $40. We also clean rugs and detail car interiors. Book online in about 2 minutes.</p>
+      <p class="lead">We come to your home and deep clean your carpets. Bedrooms start at $40. We also clean rugs, and car interiors start at $119. Book online in about 2 minutes.</p>
       <div class="ctas">
         <a class="btn btn-main" href="#book">Book a cleaning</a>
         <a class="btn btn-ghost" href="#prices">See prices</a>
@@ -225,8 +225,12 @@
           <div class="prow"><span>Runner<small>Hallway or entry runner</small></span><b>$45</b></div>
         </div>
         <div class="ptable" id="cars">
-          <div class="ph car"><span>Car interior detailing</span><span>Price</span></div>
-          <div class="prow"><span>Car Interior<small>Inside of the car only</small></span><b>Ask for a quote</b></div>
+          <div class="ph car"><span>Car interior detailing</span><span>Starting price</span></div>
+          <div class="prow"><span>Small Car or Sedan</span><b>$119</b></div>
+          <div class="prow"><span>SUV<small>5 seats</small></span><b>$149</b></div>
+          <div class="prow"><span>Pickup Truck</span><b>$149</b></div>
+          <div class="prow"><span>Minivan or 7-Seat SUV</span><b>$179</b></div>
+          <div class="prow"><span>Heavy Pet Hair<small>Added to a car interior</small></span><b>From $30</b></div>
         </div>
       </div>
       <div>
@@ -238,12 +242,12 @@
         <div class="card">
           <h3>Good to know</h3>
           <ul class="info" style="padding-left:18px;margin:0">
-            <li>These are <b>starting prices</b> for standard size carpeted areas and rugs.</li>
+            <li>These are <b>starting prices</b> for standard size carpeted areas, rugs and cars.</li>
             <li>Your final price depends on <b>size, condition</b> and how much cleaning it needs.</li>
             <li>Large hallways, big rooms, extra staircases and larger homes get a quote based on measurements.</li>
             <li>For larger carpeted areas, the guide price is <b>$0.35 per sq. ft.</b> (about $3.77 per m²). For rugs bigger than our Oversized size, it's <b>$1.00 per sq. ft.</b></li>
             <li><b>Save on your visit:</b> add a rug to your carpet cleaning. It all counts toward the same $80 minimum.</li>
-            <li>Car interior prices depend on the size and condition of the car. Tell us about pet hair or big stains when you book, and send photos if you can.</li>
+            <li>Car interior detailing is for the <b>inside of the car only</b>: vacuum, shampoo for fabric seats, carpets and mats, wipe-down and inside windows. Tell us about pet hair or big stains when you book, and send photos if you can.</li>
             <li>Rug prices are for machine-cleanable synthetic and wool-blend rugs. Hand-knotted, silk, antique or sheepskin rugs need hand-washing, not our equipment — tell us about these before booking so we can quote them properly.</li>
             <li>Send us your measurements or photos for a quote. <b>Every price is confirmed before cleaning starts.</b></li>
           </ul>
@@ -378,8 +382,8 @@
   <div class="wrap" style="max-width:780px">
     <div class="section-head"><h2>Questions people ask</h2></div>
     <details><summary>When do I pay?</summary><p>You pay when the job is done. We confirm your price with you before we start, so there are no surprises.</p></details>
-    <details><summary>Is the price on the website my final price?</summary><p>No. Website prices are starting prices for standard size areas and rugs. Your final price depends on the size, the condition and how much cleaning it needs. We always confirm the price with you before we start.</p></details>
-    <details><summary>Do you clean cars?</summary><p>Yes, the inside of the car. Pick Car Interior Detailing when you book, and tell us the type of car. We look at the size and condition, then give you a price before we start.</p></details>
+    <details><summary>Is the price on the website my final price?</summary><p>No. Website prices are starting prices for standard size areas, rugs and cars. Your final price depends on the size, the condition and how much cleaning it needs. We always confirm the price with you before we start.</p></details>
+    <details><summary>Do you clean cars?</summary><p>Yes, the inside of the car. We vacuum, shampoo fabric seats, carpets and mats, wipe everything down and clean the inside windows. Prices start at $119 for a small car. We do not wash the outside. Tell us about leather seats, pet hair or big stains when you book.</p></details>
     <details><summary>What is the $80 minimum?</summary><p>Each visit costs at least $80. It is per visit, not per room. So if you only need one bedroom ($40), the visit is still $80. Add a living room, stairs or a rug and you get more cleaning for the same visit.</p></details>
     <details><summary>My home is big. How do you price it?</summary><p>For larger areas we use a guide price of $0.35 per sq. ft. (about $3.77 per m²). Send us your measurements or a few photos and we will give you a quote.</p></details>
     <details><summary>What areas do you serve?</summary><p>Edmonton and St. Albert.</p></details>
@@ -424,7 +428,11 @@
     {id:"rugxl", name:"Oversized Rug",                   price:130, sub:"From $130 each, 9x12 ft. or bigger", from:true, max:2},
     {id:"rugr",  name:"Runner",                          price:45,  sub:"$45 each, hallway or entry runner", max:4},
     {grp:"Car interiors"},
-    {id:"car",   name:"Car Interior Detailing",          price:0,   sub:"Price by quote",          quote:true, max:4}
+    {id:"carS",  name:"Small Car or Sedan Interior",     price:119, sub:"$119 each",               max:4},
+    {id:"carU",  name:"SUV Interior",                    price:149, sub:"$149 each, 5 seats",      max:4},
+    {id:"carT",  name:"Pickup Truck Interior",           price:149, sub:"$149 each",               max:4},
+    {id:"carV",  name:"Minivan or 7-Seat SUV Interior",  price:179, sub:"$179 each",               max:4},
+    {id:"carP",  name:"Heavy Pet Hair (car add-on)",     price:30,  sub:"From $30 per car", from:true, max:4}
   ];
   var ITEMS = SERVICES.filter(function(s){ return s.id; });
   var qty = {};
@@ -463,17 +471,15 @@
     ITEMS.forEach(function(s){
       if(qty[s.id] > 0){
         sub += s.price * qty[s.id];
-        list.push((qty[s.id] > 1 || s.max > 1 ? qty[s.id] + " x " : "") + s.name + " (" + (s.quote ? "price by quote" : (s.from ? "from " : "") + money(s.price*qty[s.id])) + ")");
+        list.push((qty[s.id] > 1 || s.max > 1 ? qty[s.id] + " x " : "") + s.name + " (" + (s.from ? "from " : "") + money(s.price*qty[s.id]) + ")");
       }
     });
-    var quote = ITEMS.some(function(s){ return s.quote && qty[s.id] > 0; });
-    var total = sub > 0 ? (quote ? sub : Math.max(sub, MIN)) : 0;
-    return {sub:sub, total:total, list:list, quote:quote, minApplied: sub > 0 && !quote && sub < MIN};
+    var total = sub > 0 ? Math.max(sub, MIN) : 0;
+    return {sub:sub, total:total, list:list, minApplied: sub > 0 && sub < MIN};
   }
 
   function priceText(c){
-    if(c.quote && !c.sub) return "By quote";
-    return (isFrom() ? "From " : "") + money(c.total) + (c.quote ? " + car quote" : "");
+    return (isFrom() ? "From " : "") + money(c.total);
   }
 
   function update(){
@@ -481,7 +487,7 @@
     document.getElementById("estTotal").textContent = priceText(c);
     var note = !c.list.length ? "Pick at least one service above." :
       (c.minApplied ? "Your services add up to " + money(c.sub) + ", so the $80 minimum visit charge applies. " : "") +
-      (c.quote ? "We will send you a price for the car interior. " : "This is a starting price. ") + "We confirm your final price before cleaning starts.";
+      "This is a starting price. " + "We confirm your final price before cleaning starts.";
     document.getElementById("estNote").textContent = note;
   }
   update();
@@ -516,7 +522,7 @@
       "Address: " + val("address") + "\n\n" +
       "Services:\n- " + c.list.join("\n- ") + "\n" +
       (val("sqft") ? "Carpet size: about " + val("sqft") + " sq. ft.\n" : "") +
-      "\nStarting price: " + priceText(c) + (c.sub ? " (CAD)" : "") + (c.minApplied ? " ($80 minimum visit)" : "") + "\n" +
+      "\nStarting price: " + priceText(c) + " CAD" + (c.minApplied ? " ($80 minimum visit)" : "") + "\n" +
       "\n" +
       "Preferred date: " + niceDate + "\n" +
       "Preferred time: " + val("time") + "\n" +
