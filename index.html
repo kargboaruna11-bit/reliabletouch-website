@@ -195,7 +195,7 @@
     .prices{grid-template-columns:1fr}
     .prices>div{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
     #upholstery{grid-column:1/-1}
-    .prices>div:last-child{grid-template-columns:.7fr 1.3fr}
+    .terms>div{grid-template-columns:.7fr 1.3fr}
     .prices .min-box{margin:0}
     details.ptable + details.ptable{margin-top:0}
   }
@@ -222,6 +222,10 @@
   .pair img{display:block;width:100%;height:auto;border-radius:14px}
   .pair figcaption{position:absolute;left:10px;top:10px;background:var(--teal-dark);color:#fff;font-weight:600;border-radius:999px;padding:4px 14px}
   .pair .b{background:var(--navy)}
+
+  .minline{text-align:center;margin:18px 0 0;color:var(--muted)}.minline b{color:var(--navy)}
+  .terms{margin-top:32px}.items{background:#fff}
+  #prices{padding-bottom:40px}
 
   /* booking form */
   .part{border:0;margin:0 0 28px;padding:0;min-width:0}
@@ -376,48 +380,12 @@
           <div class="prow"><span>Ottoman / Footstool</span><b>$25</b></div>
         </details>
       </div>
-      <div>
-        <div class="min-box">
-          <h3>Minimum booking</h3>
-          <div class="big">$80</div>
-          <p>The $80 minimum is per visit, not per room. If your services add up to less than $80, the $80 visit charge still applies.</p>
-        </div>
-        <div class="card">
-          <h3>Good to know</h3>
-          <ul class="info" style="padding-left:18px;margin:0">
-            <li>These are <b>starting prices</b>. Your final price depends on <b>size, condition</b> and how much cleaning it needs.</li>
-            <li><b>We confirm every price before we start.</b> Photos help us quote faster.</li>
-            <li><b>Save on your visit:</b> add a rug or a couch to your carpet cleaning. It all counts toward the same $80 minimum.</li>
-          </ul>
-          <details class="more"><summary>More price details</summary>
-          <ul class="info" style="padding-left:18px;margin-bottom:0">
-            <li><b>Big areas:</b> large hallways, big rooms, extra staircases and larger homes get a quote based on measurements. The guide price is <b>$0.35 per sq. ft.</b> (about $3.77 per m²).</li>
-            <li><b>Rug:</b> prices are for machine-cleanable synthetic and wool-blend rugs. Rugs bigger than our Oversized size are <b>$1.00 per sq. ft.</b> Hand-knotted, silk, antique or sheepskin rugs need hand-washing, which our equipment can't do. Tell us about these before booking so we can quote them properly.</li>
-            <li><b>Car Interior:</b> we clean the <b>inside of the car only</b>. That means vacuum, shampoo for fabric seats, carpets and mats, wipe-down and inside windows. Tell us about pet hair or big stains when you book.</li>
-            <li><b>Couch and Upholstery:</b> prices are for <b>fabric</b> furniture. Tell us about leather, heavy pet hair or big stains when you book.</li>
-          </ul></details>
-        </div>
-      </div>
     </div>
-    <p class="fine" style="text-align:center">We clean Carpets, Rugs, Car Interiors, Couches and Upholstery. Move-in and move-out service does not include general house cleaning.</p>
+    <p class="minline"><b>$80 minimum per visit.</b> Everything you pick counts toward it.</p>
   </div>
 </section>
 
-<section id="how" class="alt">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>How booking works</h2>
-      <p>Simple and clear. No surprises.</p>
-    </div>
-    <div class="grid g3 steps">
-      <div class="step"><h3>Book online</h3><p>Pick your services below and send the booking to us on WhatsApp or by email.</p></div>
-      <div class="step"><h3>We confirm your price</h3><p>We check the size and condition, then confirm your price and your date.</p></div>
-      <div class="step"><h3>We clean, then you pay</h3><p>We come on the day you picked. You pay when the job is done.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="book">
+<section id="book" class="alt">
   <div class="wrap">
     <div class="section-head">
       <h2>Book your cleaning</h2>
@@ -498,6 +466,45 @@
         </div>
       </aside>
     </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>How booking works</h2>
+      <p>Simple and clear. No surprises.</p>
+    </div>
+    <div class="grid g3 steps">
+      <div class="step"><h3>Book online</h3><p>Pick your services in the form and send the booking to us on WhatsApp or by email.</p></div>
+      <div class="step"><h3>We confirm your price</h3><p>We check the size and condition, then confirm your price and your date.</p></div>
+      <div class="step"><h3>We clean, then you pay</h3><p>We come on the day you picked. You pay when the job is done.</p></div>
+    </div>
+    <div class="prices terms">
+      <div>
+        <div class="min-box">
+          <h3>Minimum booking</h3>
+          <div class="big">$80</div>
+          <p>The $80 minimum is per visit, not per room. If your services add up to less than $80, the $80 visit charge still applies.</p>
+        </div>
+        <div class="card">
+          <h3>Good to know</h3>
+          <ul class="info" style="padding-left:18px;margin:0">
+            <li>These are <b>starting prices</b>. Your final price depends on <b>size, condition</b> and how much cleaning it needs.</li>
+            <li><b>We confirm every price before we start.</b> Photos help us quote faster.</li>
+            <li><b>Save on your visit:</b> add a rug or a couch to your carpet cleaning. It all counts toward the same $80 minimum.</li>
+          </ul>
+          <details class="more"><summary>More price details</summary>
+          <ul class="info" style="padding-left:18px;margin-bottom:0">
+            <li><b>Big areas:</b> large hallways, big rooms, extra staircases and larger homes get a quote based on measurements. The guide price is <b>$0.35 per sq. ft.</b> (about $3.77 per m²).</li>
+            <li><b>Rug:</b> prices are for machine-cleanable synthetic and wool-blend rugs. Rugs bigger than our Oversized size are <b>$1.00 per sq. ft.</b> Hand-knotted, silk, antique or sheepskin rugs need hand-washing, which our equipment can't do. Tell us about these before booking so we can quote them properly.</li>
+            <li><b>Car Interior:</b> we clean the <b>inside of the car only</b>. That means vacuum, shampoo for fabric seats, carpets and mats, wipe-down and inside windows. Tell us about pet hair or big stains when you book.</li>
+            <li><b>Couch and Upholstery:</b> prices are for <b>fabric</b> furniture. Tell us about leather, heavy pet hair or big stains when you book.</li>
+          </ul></details>
+        </div>
+      </div>
+    </div>
+    <p class="fine" style="text-align:center">We clean Carpets, Rugs, Car Interiors, Couches and Upholstery. Move-in and move-out service does not include general house cleaning.</p>
   </div>
 </section>
 
